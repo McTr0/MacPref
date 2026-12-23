@@ -1,0 +1,4 @@
+"CFBundleName" = "MacPref";
+"CFBundleDisplayName" = "MacPref";
+"NSLocationUsageDescription" = "读取已保存的 Wi-Fi 网络名称。";
+"NSLocationWhenInUseUsageDescription" = "读取已保存的 Wi-Fi 网络名称。";

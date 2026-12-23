@@ -1,0 +1,4 @@
+"CFBundleName" = "MacPref";
+"CFBundleDisplayName" = "MacPref";
+"NSLocationUsageDescription" = "Read the names of saved Wi-Fi networks.";
+"NSLocationWhenInUseUsageDescription" = "Read the names of saved Wi-Fi networks.";

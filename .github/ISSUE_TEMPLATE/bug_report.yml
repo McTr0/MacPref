@@ -1,0 +1,33 @@
+name: Bug report / 问题反馈
+description: Report a reproducible issue with anonymized data. 请隐去个人信息。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, see SECURITY.md. Do not attach raw crash reports, network names, learned words, personal paths, backups or signing details.
+        安全问题请先阅读 SECURITY.md。请勿上传原始崩溃日志、网络名、输入法词条、个人路径、备份或签名信息。
+  - type: input
+    id: version
+    attributes:
+      label: MacPref version, revision if known and macOS version / 应用版本、提交号和系统版本
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Mac architecture
+      options: [Apple Silicon, Intel]
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected result and actual result / 复现步骤、预期和实际结果
+      description: Use synthetic names and replace personal paths with <HOME>.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Sanitized error or screenshot
+      description: Never upload raw learning data, backups, administrator credentials, or private file names.

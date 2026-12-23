@@ -1,0 +1,47 @@
+name: Release candidate
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check version tag
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: test "$RELEASE_TAG" = "v$(cat VERSION)"
+      - name: Test and package universal local candidate
+        run: bash scripts/release.sh --local --arch universal --output "$RUNNER_TEMP/release"
+      - name: Export source separately
+        run: |
+          python3 scripts/source-archive.py --output "$RUNNER_TEMP/MacPref-$(cat VERSION)-source.zip"
+          cd "$RUNNER_TEMP"
+          shasum -a 256 MacPref-*-source.zip > SOURCE-SHA256SUMS
+          shasum -a 256 -c SOURCE-SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MacPref-source
+          path: |
+            ${{ runner.temp }}/MacPref-*-source.zip
+            ${{ runner.temp }}/SOURCE-SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MacPref-local-candidate
+          path: ${{ runner.temp }}/release/*
+          if-no-files-found: error
+          retention-days: 14
+# This workflow does not publish a GitHub Release and has no signing secrets.
+# Public binaries must pass scripts/release.sh without --local on a trusted Mac.

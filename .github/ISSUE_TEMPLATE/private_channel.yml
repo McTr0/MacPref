@@ -1,0 +1,16 @@
+name: Request a private channel / 申请私密联系
+description: Request a private way to contact maintainers. Leave out the details.
+title: "Private contact requested"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Please wait for the maintainer to arrange private contact.
+        这里是公开页面。请等待维护者提供私密联系渠道，不要在这里描述问题或留下联系方式。
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Request / 申请
+      options:
+        - label: I would like to contact a maintainer privately. 希望私下联系维护者。
+          required: true
